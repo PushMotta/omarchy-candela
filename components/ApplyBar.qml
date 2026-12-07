@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // "Keep these settings?" strip shown while an apply is pending. The same
@@ -10,7 +11,7 @@ BorderSurface {
 
   property int remaining: 0
   property int total: 15
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
 
   // Panel-cursor index: 0 = Revert, 1 = Keep, -1 = none.
@@ -43,8 +44,8 @@ BorderSurface {
 
   implicitHeight: content.implicitHeight + (bare ? Style.spacing.md : Style.spacing.xl) * 2
   radius: Style.cornerRadius
-  color: bare ? "transparent" : Style.hoverFillFor(foreground, Color.accent)
-  borderSpec: bare ? Border.none() : Border.controlSpec("hover-cursor", foreground, Color.accent)
+  color: bare ? "transparent" : Style.hoverFillFor(foreground, Commons.Color.accent)
+  borderSpec: bare ? Border.none() : Border.controlSpec("hover-cursor", foreground, Commons.Color.accent)
 
   Row {
     id: content
@@ -77,7 +78,7 @@ BorderSurface {
               : root.phase === "saving" ? "Saving…" : root.phase === "reverting" ? "Reverting…"
               : root.phase === "failed" ? "Keep retries · Revert restores" + (root.errorLine ? " · " + root.errorLine : "")
               : "Reverting in " + root.remaining + " s unless kept · " + root.summary
-        color: root.phase === "failed" || root.urgentSoon ? Color.urgent : Qt.darker(root.foreground, 1.5)
+        color: root.phase === "failed" || root.urgentSoon ? Commons.Color.urgent : Qt.darker(root.foreground, 1.5)
         font.family: root.fontFamily
         font.pixelSize: Style.font.caption
         elide: Text.ElideRight
@@ -134,14 +135,14 @@ BorderSurface {
 
     Rectangle {
       anchors.fill: parent
-      color: Style.selectedFillFor(root.foreground, Color.accent)
+      color: Style.selectedFillFor(root.foreground, Commons.Color.accent)
       opacity: 0.5
     }
 
     Rectangle {
       height: parent.height
       width: parent.width * root.fraction
-      color: root.urgentSoon ? Color.urgent : Color.accent
+      color: root.urgentSoon ? Commons.Color.urgent : Commons.Color.accent
 
       Behavior on width { NumberAnimation { duration: root.reducedMotion ? 0 : 1000; easing.type: Easing.Linear } }
       Behavior on color { ColorAnimation { duration: root.reducedMotion ? 0 : 400 } }

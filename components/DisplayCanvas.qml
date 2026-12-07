@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Shapes
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -20,9 +21,9 @@ Item {
   property var rects: []
   property string selectedName: ""
   property bool hasCursor: false
-  property color foreground: Color.popups.text
-  property color accent: Color.accent
-  property color urgent: Color.urgent
+  property color foreground: Commons.Color.popups.text
+  property color accent: Commons.Color.accent
+  property color urgent: Commons.Color.urgent
   property string fontFamily: Style.font.family
   // Snap distance measured on screen, not in logical pixels: the pull has to
   // feel the same whether the layout is zoomed to a quarter or a fortieth.
@@ -62,7 +63,7 @@ Item {
   Component.onCompleted: root.loadWallpaper()
 
   Connections {
-    target: Color
+    target: Commons.Color
     function onBackgroundChanged() { root.loadWallpaper() }
   }
 

@@ -5,6 +5,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 import "components"
@@ -29,14 +30,14 @@ Item {
   readonly property bool hasPending: service ? service.hasPending : false
 
   // ---------------------------------------------------------- theme
-  readonly property color background: Color.popups.background
-  readonly property color foreground: Color.popups.text
-  readonly property color accent: Color.accent
-  readonly property color urgent: Color.urgent
+  readonly property color background: Commons.Color.popups.background
+  readonly property color foreground: Commons.Color.popups.text
+  readonly property color accent: Commons.Color.accent
+  readonly property color urgent: Commons.Color.urgent
   readonly property color dim: Qt.darker(foreground, 1.4)
-  readonly property color scrim: Color.menu.scrim
+  readonly property color scrim: Commons.Color.menu.scrim
   readonly property string fontFamily: Style.font.family
-  readonly property var borderSpec: Border.surfaceSpec("popups", "border", Color.popups.border, Math.max(1, Style.space(2)))
+  readonly property var borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Math.max(1, Style.space(2)))
 
   // PanelSlider wants a bar-shaped object for its colours.
   readonly property var fakeBar: QtObject {

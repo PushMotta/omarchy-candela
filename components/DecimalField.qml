@@ -1,14 +1,15 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 
 Column {
   id: root
   property string label: ""
   property real value: 0
   property bool hasCursor: false
-  property color foreground: Color.foreground
-  property color accent: Color.accent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
   property string fontFamily: Style.font.family
   property alias field: input
   property real from: 0
