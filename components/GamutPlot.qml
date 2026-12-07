@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // CIE 1931 xy plot of the panel's EDID primaries over sRGB, DCI-P3 (D65) and
 // BT.2020, with the spectral locus for context and the gamut actually in use
@@ -20,9 +21,9 @@ Item {
 
   property var primaries: null      // { red:[x,y], green:[x,y], blue:[x,y], white:[x,y] }
   property string mode: "sdr"       // sdr | wide | hdr
-  property color foreground: Color.foreground
-  property color accent: Color.accent
-  property color surface: Color.popups.background
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
+  property color surface: Commons.Color.popups.background
   property real fillOpacity: 0.55
 
   implicitWidth: Style.space(150)

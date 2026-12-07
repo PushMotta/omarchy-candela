@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // "There is more below", in words. A scrolling column hides whatever runs
 // past its bottom edge, and the shell's AsNeeded scrollbar paints nothing at
@@ -25,7 +26,7 @@ Item {
   // height of the line reporting it, and the line never goes away again.
   property real available: 0
   property var markers: []
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
   property real slack: Style.space(24)
   property bool reducedMotion: false

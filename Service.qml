@@ -4,6 +4,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 import "components"
@@ -585,9 +586,9 @@ Item {
         anchors.top: parent.top
         width: Math.min(Style.space(600), stripWindow.width - Style.gapsOut * 4)
         implicitHeight: stripColumn.implicitHeight + contentTopInset + contentBottomInset
-        color: Color.popups.background
+        color: Commons.Color.popups.background
         radius: Style.cornerRadius
-        borderSpec: Border.surfaceSpec("popups", "border", Color.popups.border, Math.max(1, Style.space(2)))
+        borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Math.max(1, Style.space(2)))
         padding: Style.spacing.panelPadding
 
         FocusScope {
@@ -612,7 +613,7 @@ Item {
               bare: true
               remaining: root.pendingRemaining
               total: root.revertSeconds
-              foreground: Color.popups.text
+              foreground: Commons.Color.popups.text
               fontFamily: Style.font.family
               cursorIndex: stripWindow.ownsKeyboard ? root.stripCursor : -1
               summary: root.pendingSummary
@@ -628,7 +629,7 @@ Item {
               visible: stripWindow.ownsKeyboard
               textFormat: Text.PlainText
               text: "↵ keep · esc revert · h/l choose"
-              color: Qt.darker(Color.popups.text, 1.4)
+              color: Qt.darker(Commons.Color.popups.text, 1.4)
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
             }
@@ -760,7 +761,7 @@ Item {
           anchors.fill: parent
           color: "transparent"
           radius: Style.cornerRadius
-          borderSpec: Border.flat(Color.accent, Math.max(2, Style.space(3)))
+          borderSpec: Border.flat(Commons.Color.accent, Math.max(2, Style.space(3)))
         }
 
         BorderSurface {
@@ -768,9 +769,9 @@ Item {
           anchors.centerIn: parent
           width: badgeColumn.implicitWidth + Style.space(44)
           height: badgeColumn.implicitHeight + Style.space(36)
-          color: Color.popups.background
+          color: Commons.Color.popups.background
           radius: Style.cornerRadius
-          borderSpec: Border.surfaceSpec("popups", "border", Color.popups.border, Math.max(1, Style.space(2)))
+          borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Math.max(1, Style.space(2)))
           scale: 0.96
 
           Column {
@@ -781,7 +782,7 @@ Item {
             Text {
               textFormat: Text.PlainText
               text: badgeWindow.modelData.name
-              color: Color.popups.text
+              color: Commons.Color.popups.text
               font.family: Style.font.family
               font.pixelSize: Style.font.displayLarge
               font.bold: true
@@ -800,7 +801,7 @@ Item {
                 parts.push(mode === "hdr" ? "HDR" : (mode === "wide" ? "Wide" : "SDR"))
                 return parts.join(" · ")
               }
-              color: Qt.darker(Color.popups.text, 1.4)
+              color: Qt.darker(Commons.Color.popups.text, 1.4)
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
               font.bold: true

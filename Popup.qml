@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 import "components"
 
@@ -29,8 +30,8 @@ Panel {
 
   // The bar can be null for a beat while a bar instance is created or torn
   // down on a monitor change; every colour and font read goes through these.
-  readonly property color fg: bar ? bar.foreground : Color.foreground
-  readonly property color urgentColor: bar ? bar.urgent : Color.urgent
+  readonly property color fg: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgentColor: bar ? bar.urgent : Commons.Color.urgent
   readonly property string fam: bar ? bar.fontFamily : Style.font.family
 
   readonly property var service: bar && bar.shell ? bar.shell.serviceFor(root.moduleName) : null
@@ -508,7 +509,7 @@ Panel {
     // The bar exposes foreground and urgent but no accent, so HDR borrows the
     // palette's own. A theme whose accent is its foreground simply shows no
     // difference there, which is the theme's call to make.
-    activeColor: root.hasPending ? root.urgentColor : Color.accent
+    activeColor: root.hasPending ? root.urgentColor : Commons.Color.accent
     onPressed: function(b) { root.toggle() }
     onWheelMoved: function(delta) {
       if (!root.brightnessAvailable) return
@@ -744,7 +745,7 @@ Panel {
                 width: Math.max(1, Style.space(2))
                 height: Style.space(12)
                 radius: 1
-                color: Color.accent
+                color: Commons.Color.accent
                 anchors.verticalCenter: parent.verticalCenter
                 x: Style.space(6) + Model.sdrWhiteToSlider(Model.REFERENCE_WHITE, root.sdrRange) * (parent.width - Style.space(12)) - width / 2
                 visible: root.sdrRange.max > Model.REFERENCE_WHITE
@@ -1085,7 +1086,7 @@ Panel {
     radius: Style.cornerRadius
     borderSpec: tag.urgent
       ? Border.flat(root.urgentColor, Math.max(1, Style.space(1)))
-      : Border.controlSpec("normal", root.fg, Color.accent)
+      : Border.controlSpec("normal", root.fg, Commons.Color.accent)
     Text {
       id: tagText
       anchors.centerIn: parent
